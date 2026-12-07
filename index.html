@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<head>
+    <title>Countdown Game</title>
+
+    <!--link rel="stylesheet" href="style">-->
+    <style>
+        body {
+            margin: 0;
+            padding: 24px 16px;
+            min-height: 100vh;
+            box-sizing: border-box;
+            background: linear-gradient(160deg, #38048b, #2d0f5c);
+            color: white;
+            font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+            text-align: center;
+        }
+
+        .title {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin: 40px 0 10px;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        .startScreen {
+            margin-top: 40px;
+        }
+
+        .startButton {
+            padding: 18px 56px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2d0f5c;
+            background: #ffb03d;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #c76f00;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .startButton:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #ffffff;
+        }
+
+        .startButton:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #c76f00;
+        }
+
+        video {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .gameContainer {
+            max-width: 800px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .option {
+            cursor: pointer;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.1s ease;
+            padding: 25px 15px;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: large;
+
+            
+        }
+
+        .option:not(:disabled):hover {
+            transform: translateY(-2px);
+        }
+
+        .option:not(:disabled):active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .option:disabled {
+            cursor: not-allowed;
+        }
+
+        #currAns {
+            margin-top: 16px;
+            font-size: 1.1rem;
+        }
+
+        #result {
+            margin: 20px 0;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .ansVideo {
+            margin: 20px auto;
+            max-width: 100%;
+            display: none;
+        }
+
+        body:has(.startScreen) {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        body:has(.startScreen) .title {
+            margin: 0 0 30px;
+        }
+
+        body:has(.startScreen) #result {
+            margin: 0;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+
+
+
+        .red {
+            background-color: rgb(226, 41, 41);
+        }
+
+        .blue {
+            background-color: rgb(54, 83, 214);
+        }
+
+        .yellow {
+            background-color: rgb(230, 178, 11);
+        }
+
+        .green {
+            background-color: rgb(10, 175, 10);
+        }
+    </style>
+</head>
+
+<body id="body">
+    <script src=script></script> 
+    <h1 class="title">Chemistry Count-decrease</h1>
+
+    <div class="startScreen"><button id="startButton" class="startButton" onclick="startGame(this)">Press to start</button></div>
+    
+    <div id="gameSpace" class="gameContainer">
+    <!---example video-->
+        <video id="video" width="800" controls>
+            <source src="FinalVid.mp4" type="video/mp4">
+        </video>
+
+        <!--buttons that call the checkAnswer function when pressed-->
+        <div id=options class="options">
+            <button class="option red" disabled="true" onclick="getAnswer('A')">▲ A</button>
+            <button class="option blue" disabled="true" onclick="getAnswer('B')">◆ B</button>
+            <button class="option yellow" disabled="true" onclick="getAnswer('C')">● C</button>
+            <button class="option green" disabled="true" onclick="getAnswer('D')">■ D</button>
+        </div>
+        <div id="currAns"></div>
+
+
+    </div>
+    <!--shows results of answer-->
+    <div id="result"></div>
+    <div id="vidResults">
+        <video class="ansVideo" id="win" width="800" controls autoplay="true">
+            <source src="EndingOptionWon.mp4" type="video/mp4">
+        </video>
+        <video class="ansVideo" id="lose" width="800" controls autoplay="true">
+            <source src="EndingOptionLost.mp4" type="video/mp4">
+        </video>
+    </div>
+
+
+
+</body>
+
+
