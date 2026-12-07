@@ -1,8 +1,8 @@
 var score = 0
 var stage = 1
 var answer = undefined
-var timings = [5, 1, 5, 1, 5, 1, 5, 1, 5, 1, 5, 1, 5]
-var answers = ['A', 'A', 'C', 'B', 'D', 'C']
+var timings = [83, 103, 191, 220, 296, 324, 414, 442, 492, 521, 595, 624]
+var answers = ['A', 'A', 'C', 'D', 'B', 'C']
 
 function checkAnswer(answer) {
     correctAns = answers.shift()
@@ -47,14 +47,14 @@ function showWinner() {
     
 }
 
-function advanceStage(currentT) {
+function advanceStage() {
     let video = document.getElementById("video");
 
     t = timings.shift();
     
 
     if (stage % 2 == 0) {
-        let listener = () => checkTime(t + currentT, video, listener);
+        let listener = () => checkTime(t, video, listener);
         video.addEventListener("timeupdate", listener);
 
         let buttons = document.getElementsByClassName("option");
@@ -82,7 +82,7 @@ function advanceStage(currentT) {
         }
         console.log(stage)
 
-        let listener = () => checkTime(t + currentT, video, listener);
+        let listener = () => checkTime(t, video, listener);
         video.addEventListener("timeupdate", listener);
     }
 }
@@ -114,9 +114,3 @@ function startGame(button) {
     
 
 }
-
-
-
-
-//let questions = [["vid1", "A"], ["vid2", "B"]]//etc
-// example timings 5s intro 10s explanation 30s thinking time
